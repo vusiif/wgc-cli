@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Test (windows-latest)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -A x64 -DWGC_BUILD_TESTS=ON
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Run regression and protocol tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Check binary version and size
+        shell: pwsh
+        run: |
+          $exe = "build/Release/wgccli.exe"
+          $size = (Get-Item $exe).Length
+          Write-Output "Binary size: $size bytes ($([math]::Round($size / 1KB, 1)) KB)"
+          & $exe --version

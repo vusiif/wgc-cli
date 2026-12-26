@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & Package (windows-x86_64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Git tag matches source version
+        shell: pwsh
+        run: |
+          $tagVersion = "${{ github.ref_name }}".TrimStart('v')
+          $cliText = Get-Content -Raw "src/cli_args.cpp"
+          if ($cliText -notmatch 'wgccli ([0-9]+\.[0-9]+\.[0-9]+)') {
+            throw "Failed to parse version from src/cli_args.cpp"
+          }
+          $srcVersion = $Matches[1]
+          Write-Output "Tag version: $tagVersion | Source version: $srcVersion"
+          if ($tagVersion -ne $srcVersion) {
+            throw "Git tag '$tagVersion' does not match src/cli_args.cpp version '$srcVersion'"
+          }
+
+      - name: Configure CMake
+        run: cmake -B build -A x64 -DWGC_BUILD_TESTS=ON
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Run regression and protocol tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release-assets | Out-Null
+          $exe = "build/Release/wgccli.exe"
+          Copy-Item $exe "release-assets/wgccli.exe"
+
+          $zipName = "wgc-cli-windows-x86_64.zip"
+          $zipPath = "release-assets/$zipName"
+          Compress-Archive -Path $exe, "LICENSE", "README.md", "README_zh.md", "SKILL.md" -DestinationPath $zipPath -Force
+
+          $zipHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLower()
+          $exeHash = (Get-FileHash -Path "release-assets/wgccli.exe" -Algorithm SHA256).Hash.ToLower()
+
+          [System.IO.File]::WriteAllText(
+            (Join-Path (Get-Location) "release-assets/$zipName.sha256"),
+            "$zipHash  $zipName`n",
+            [System.Text.Encoding]::ASCII
+          )
+          [System.IO.File]::WriteAllText(
+            (Join-Path (Get-Location) "release-assets/SHA256SUMS.txt"),
+            "$zipHash  $zipName`n$exeHash  wgccli.exe`n",
+            [System.Text.Encoding]::ASCII
+          )
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows-x86_64
+          path: release-assets/*
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: release-windows-x86_64
+          path: release-assets
+
+      - name: Create GitHub Release and upload assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release-assets/*
+          draft: false
+          prerelease: false
+          generate_release_notes: true
