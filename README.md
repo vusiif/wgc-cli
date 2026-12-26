@@ -6,6 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/vusiif/wgc-cli?color=blue)](https://github.com/vusiif/wgc-cli/releases)
 [![Downloads](https://img.shields.io/github/downloads/vusiif/wgc-cli/total?color=brightgreen)](https://github.com/vusiif/wgc-cli/releases)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%201903%2B%20%7C%2011-0078D6.svg)](https://github.com/vusiif/wgc-cli/releases)
 [![Language](https://img.shields.io/badge/C%2B%2B20-WinRT%20%2F%20D3D11%20%2F%20WIC-orange.svg)](CMakeLists.txt)
 [![Binary Size](https://img.shields.io/badge/Binary-~185%20KB%20Zero%20Deps-success.svg)](https://github.com/vusiif/wgc-cli/releases)
@@ -45,6 +46,15 @@ wgccli.exe --mcp-stdio
 ---
 
 ## 📦 Download & Install
+
+### Option 1: Scoop (Recommended)
+
+```powershell
+scoop bucket add vusiif https://github.com/vusiif/scoop-bucket
+scoop install vusiif/wgc-cli
+```
+
+### Option 2: Direct Download
 
 Grab the standalone `wgccli.exe` (~185 KB) and `SHA256SUMS.txt` from [**GitHub Releases**](https://github.com/vusiif/wgc-cli/releases) — no installer, no DLLs, no runtime needed.
 
@@ -292,3 +302,9 @@ ctest --test-dir build-tests --output-on-failure
 - Protected/DRM surfaces, elevated windows from a non-elevated process, and Secure Desktop (UAC) surfaces may fail with access denied
 - Does not render the mouse cursor
 - Capturing windows from an isolated session/desktop requires `--server` / `--client` mode
+
+---
+
+## 📄 License
+
+Licensed under the [GNU General Public License v3.0 or later](LICENSE) (`GPL-3.0-or-later`).

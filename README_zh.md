@@ -6,6 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/vusiif/wgc-cli?color=blue)](https://github.com/vusiif/wgc-cli/releases)
 [![Downloads](https://img.shields.io/github/downloads/vusiif/wgc-cli/total?color=brightgreen)](https://github.com/vusiif/wgc-cli/releases)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPLv3%2B-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%201903%2B%20%7C%2011-0078D6.svg)](https://github.com/vusiif/wgc-cli/releases)
 [![Language](https://img.shields.io/badge/C%2B%2B20-WinRT%20%2F%20D3D11%20%2F%20WIC-orange.svg)](CMakeLists.txt)
 [![Binary Size](https://img.shields.io/badge/Binary-~185%20KB%20Zero%20Deps-success.svg)](https://github.com/vusiif/wgc-cli/releases)
@@ -45,6 +46,15 @@ wgccli.exe --mcp-stdio
 ---
 
 ## 📦 下载与安装
+
+### 方式一：Scoop 一键安装（推荐）
+
+```powershell
+scoop bucket add vusiif https://github.com/vusiif/scoop-bucket
+scoop install vusiif/wgc-cli
+```
+
+### 方式二：直接下载单文件
 
 前往 [**GitHub Releases**](https://github.com/vusiif/wgc-cli/releases) 直接下载单文件 `wgccli.exe`（~185 KB）与 `SHA256SUMS.txt`——无需安装、无额外 DLL、零依赖。
 
@@ -292,3 +302,9 @@ ctest --test-dir build-tests --output-on-failure
 - 受保护/DRM 窗口、低权限进程访问管理员窗口或安全桌面（UAC）可能触发权限拒绝
 - 不捕获鼠标光标
 - 跨会话/桌面的窗口捕获需要通过 `--server` / `--client` 模式执行
+
+---
+
+## 📄 开源协议
+
+基于 [GNU General Public License v3.0 or later](LICENSE)（`GPL-3.0-or-later`）开源。
