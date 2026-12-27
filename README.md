@@ -11,6 +11,7 @@
 [![Language](https://img.shields.io/badge/C%2B%2B20-WinRT%20%2F%20D3D11%20%2F%20WIC-orange.svg)](CMakeLists.txt)
 [![Binary Size](https://img.shields.io/badge/Binary-~185%20KB%20Zero%20Deps-success.svg)](https://github.com/vusiif/wgc-cli/releases)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05-brightgreen.svg)](https://modelcontextprotocol.io)
+[![Glama MCP Server](https://glama.ai/mcp/servers/vusiif/wgc-cli/badges/score.svg)](https://glama.ai/mcp/servers/vusiif/wgc-cli)
 
 **[English](README.md)** | **[简体中文](README_zh.md)**
 
@@ -95,6 +96,10 @@ Invoke-WebRequest "https://github.com/vusiif/wgc-cli/releases/latest/download/wg
 ---
 
 ## 🤖 MCP Stdio Server & AI Agent Skill
+
+Listed on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/vusiif/wgc-cli) (browse tools, check quality score, or test with [MCP Inspector](https://glama.ai/mcp/inspector)):
+
+[![wgc-cli MCP server](https://glama.ai/mcp/servers/vusiif/wgc-cli/badges/card.svg)](https://glama.ai/mcp/servers/vusiif/wgc-cli)
 
 ### MCP Client Configuration
 
