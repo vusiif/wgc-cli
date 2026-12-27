@@ -14,6 +14,10 @@
 
 **[English](README.md)** | **[简体中文](README_zh.md)**
 
+<br/>
+
+<img src="https://raw.githubusercontent.com/vusiif/wgc-cli/master/assets/demo.png" alt="wgccli 演示：确定性 Windows Graphics Capture 窗口直抓与结构化 JSON 输出" width="820" />
+
 </div>
 
 ---
