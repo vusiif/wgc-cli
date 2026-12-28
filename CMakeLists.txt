@@ -88,6 +88,7 @@ endif()
 target_link_libraries(wgccli PRIVATE
     d3d11
     dxgi
+    dwmapi
     windowsapp
     windowscodecs
     runtimeobject

@@ -187,7 +187,11 @@ static std::wstring handle_capture(const std::wstring& title, uint64_t hwnd_val,
         << L"\",\"pid\":" << target.pid
         << L",\"width\":" << ww << L",\"height\":" << wh
         << L",\"minimized\":" << (target.minimized ? L"true" : L"false")
-        << L"},\"screenshotPath\":\"" << escape_json(cr.out_path) << L"\"}";
+        << L"}";
+    if (!cr.capture_method.empty()) {
+        oss << L",\"captureMethod\":\"" << escape_json(cr.capture_method) << L"\"";
+    }
+    oss << L",\"screenshotPath\":\"" << escape_json(cr.out_path) << L"\"}";
     return oss.str();
 }
 

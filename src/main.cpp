@@ -222,6 +222,6 @@ static int run(const Options& opts) {
         mwc.push_back(cmw);
     }
 
-    output_success(opts, mw, out_path, mwc);
+    output_success(opts, mw, out_path, mwc, cr.capture_method);
     return 0;
 }

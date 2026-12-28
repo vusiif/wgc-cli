@@ -57,7 +57,8 @@ static std::wstring state_str(bool minimized) {
 
 void output_success(const Options& opts, const MatchedWindow& win,
                     const std::wstring& screenshot_path,
-                    const std::vector<MatchedWindow>& candidates) {
+                    const std::vector<MatchedWindow>& candidates,
+                    const std::wstring& capture_method) {
     if (opts.json) {
         std::wostringstream oss;
         oss << L"{\n"
@@ -89,6 +90,9 @@ void output_success(const Options& opts, const MatchedWindow& win,
             oss << L"  ],\n";
         }
 
+        if (!capture_method.empty()) {
+            oss << L"  \"captureMethod\": \"" << escape_json_string(capture_method) << L"\",\n";
+        }
         oss << L"  \"screenshotPath\": \"" << escape_json_string(screenshot_path) << L"\"\n"
             << L"}\n";
         write_stdout_utf8(oss.str());
@@ -96,6 +100,9 @@ void output_success(const Options& opts, const MatchedWindow& win,
         std::wcout << L"Matched window: " << win.title << L"\n";
         std::wcout << L"Handle: " << hwnd_to_hex(win.hwnd) << L"\n";
         std::wcout << L"Window size: " << win.width << L"x" << win.height << L"\n";
+        if (!capture_method.empty()) {
+            std::wcout << L"Capture method: " << capture_method << L"\n";
+        }
         std::wcout << L"RESULT_SCREENSHOT_PATH=" << screenshot_path << L"\n";
     }
 }

@@ -16,6 +16,7 @@ struct CapturedImage {
 struct CaptureResult {
     std::optional<CapturedImage> image;
     bool ok = false;
+    std::wstring capture_method;
     std::wstring error_code;
     std::wstring message;
     std::wstring stage;

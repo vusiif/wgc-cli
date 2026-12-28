@@ -91,6 +91,7 @@ CaptureToFileResult capture_to_file(const CaptureRequest& req) {
 
     result.ok = true;
     result.out_path = out_path;
+    result.capture_method = capture_result.capture_method;
     result.image_width = captured.width;
     result.image_height = captured.height;
     return result;

@@ -280,5 +280,5 @@ void print_help() {
 }
 
 void print_version() {
-    std::wcout << L"wgccli 1.7.6\n";
+    std::wcout << L"wgccli 1.7.7\n";
 }

@@ -23,6 +23,7 @@ struct CaptureRequest {
 struct CaptureToFileResult {
     bool ok = false;
     std::wstring out_path;
+    std::wstring capture_method;
     uint32_t image_width = 0;
     uint32_t image_height = 0;
     // Error info

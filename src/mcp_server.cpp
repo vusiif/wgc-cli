@@ -276,7 +276,7 @@ static std::wstring handle_initialize(const std::wstring& id) {
     return make_response(id,
         L"{\"protocolVersion\":\"2024-11-05\""
         L",\"capabilities\":{\"tools\":{}}"
-        L",\"serverInfo\":{\"name\":\"wgccli\",\"version\":\"1.7.6\"}}");
+        L",\"serverInfo\":{\"name\":\"wgccli\",\"version\":\"1.7.7\"}}");
 }
 
 static std::wstring handle_tools_list(const std::wstring& id) {
@@ -502,6 +502,9 @@ static std::wstring do_capture_window(const std::wstring& params) {
          << L"\nWindow: " << target.title
          << L" (" << ww << L"x" << wh << L")"
          << L"\nOutput: " << cr.image_width << L"x" << cr.image_height;
+    if (!cr.capture_method.empty()) {
+        text << L"\nMethod: " << cr.capture_method;
+    }
 
     std::wostringstream oss;
     oss << L"{\"content\":[{\"type\":\"text\",\"text\":\""
