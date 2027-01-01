@@ -52,9 +52,13 @@ wgccli.exe --mcp-stdio
 
 ## 📦 下载与安装
 
-### 方式一：Scoop 一键安装（推荐）
+### 方式一：包管理器一键安装（推荐）
 
 ```powershell
+# WinGet（Windows 系统自带包管理器）
+winget install vusiif.wgc-cli
+
+# Scoop（Windows）
 scoop bucket add vusiif https://github.com/vusiif/scoop-bucket
 scoop install vusiif/wgc-cli
 ```
